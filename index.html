@@ -1,0 +1,1072 @@
+<!DOCTYPE html>
+<!-- saved from url=(0063)file:///C:/Users/bhuva/Downloads/smart%20attendence/index.html# -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Attendify - Enterprise Smart Attendance ERP</title>
+    <!-- Firebase Compat SDK CDNs -->
+    <script src="./Attendify - Enterprise Smart Attendance ERP_files/firebase-app-compat.js.download"></script>
+    <script src="./Attendify - Enterprise Smart Attendance ERP_files/firebase-auth-compat.js.download"></script>
+    <script src="./Attendify - Enterprise Smart Attendance ERP_files/firebase-firestore-compat.js.download"></script>
+    <link rel="stylesheet" href="./Attendify - Enterprise Smart Attendance ERP_files/style.css">
+</head>
+<body>
+
+    <!-- AUTHENTICATION CONTAINER (SIDEBAR BANNER + DYNAMIC CARD) -->
+    <div class="auth-grid" id="auth-container-wrapper" style="display: none;">
+        
+        <!-- Left Side: University Information panel -->
+        <div class="auth-sidebar-info">
+            <div>
+                <div class="sidebar-header" style="padding: 0; border-bottom: none;">
+                    <div class="sidebar-logo-icon">
+                        <svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+                    </div>
+                    <div class="sidebar-logo-text" style="color: #fff;">Attend<span>ify</span></div>
+                </div>
+                <div style="margin-top: 40px;">
+                    <h1 style="font-family: Outfit; font-weight: 800; font-size: 32px; line-height: 1.2;">Smart Proximity Attendance ERP</h1>
+                    <p style="font-size: 14px; color: var(--slate-300); margin-top: 14px; line-height: 1.6;">An enterprise-level academic platform utilizing secure Bluetooth beacons, cryptographic device handshakes, and dual face biometrics to automate attendance logs seamlessly.</p>
+                </div>
+            </div>
+            
+            <div style="border-top: 1px solid rgba(255,255,255,0.1); padding-top: 20px;">
+                <div style="font-size: 12px; color: var(--slate-300); font-weight: 600; display: flex; gap: 8px; align-items: center;">
+                    <span style="width: 8px; height: 8px; background: #10B981; border-radius: 50%;"></span>
+                    Firebase Cloud Database Sync Active
+                </div>
+                <div style="font-size: 11px; color: var(--slate-500); margin-top: 4px;">Powered by Google Cloud Firestore &amp; Cryptographic verification models.</div>
+            </div>
+        </div>
+
+        <!-- Right Side: Action form panel & searchable directory -->
+        <div class="auth-form-panel">
+            <div class="auth-card">
+                
+                <div style="text-align: center; margin-bottom: 20px;">
+                    <h2 style="font-weight: 700; color: var(--slate-800); font-family: Outfit;">Sign In to ERP Portal</h2>
+                    <p style="font-size: 12px; color: var(--slate-500); margin-top: 2px;">Enter credentials or select a preset from the directory below.</p>
+                </div>
+
+                <div class="auth-tabs" style="display: flex; background: var(--slate-100); padding: 4px; border-radius: 6px; margin-bottom: 16px;">
+                    <div class="auth-tab active" id="tab-student" style="flex: 1 1 0%; text-align: center; padding: 6px; font-size: 11.5px; font-weight: 600; border-radius: 4px; cursor: pointer; color: rgb(255, 255, 255);" onclick="setAuthRole(&#39;student&#39;)">Student Portal</div>
+                    <div class="auth-tab" id="tab-faculty" style="flex: 1 1 0%; text-align: center; padding: 6px; font-size: 11.5px; font-weight: 600; border-radius: 4px; cursor: pointer; color: var(--slate-700);" onclick="setAuthRole(&#39;faculty&#39;)">Faculty Portal</div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" id="label-email">College Email Address</label>
+                    <input type="email" class="form-control" id="auth-email" placeholder="student@college.edu">
+                </div>
+
+                <div class="form-group" id="form-id-group" style="display: block;">
+                    <label class="form-label" id="label-id">Student ID / USN</label>
+                    <input type="text" class="form-control" id="auth-id" placeholder="CS2026042">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Security Password</label>
+                    <input type="password" class="form-control" id="auth-password" placeholder="••••••••">
+                </div>
+
+                <button class="btn btn-primary btn-block" onclick="handleLogin()" style="padding: 10px; font-size: 13px;">
+                    <span>Sign In Securely</span>
+                    <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"></path></svg>
+                </button>
+
+                <!-- DYNAMIC PRESENTS DIRECTORY WITH SEARCH & SWITCHING -->
+                <div class="directory-box">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+                        <span style="font-size: 9.5px; font-weight: 700; color: var(--slate-500); text-transform: uppercase; letter-spacing: 0.5px;" id="dir-lbl-title">Demo Students Directory</span>
+                        <a href="file:///C:/Users/bhuva/Downloads/smart%20attendence/index.html#" style="font-size: 10px; font-weight: 600; color: var(--primary); text-decoration: none;" id="dir-lbl-toggle" onclick="toggleDirectoryRole()">View Faculty Presets</a>
+                    </div>
+                    
+                    <div class="directory-search-wrap">
+                        <input type="text" class="form-control" id="directory-search-input" placeholder="Search account by name or email..." onkeyup="filterDirectory()">
+                    </div>
+
+                    <div class="directory-scroll" id="directory-students-list">
+                <div class="directory-row">
+                    <div class="directory-row-info">
+                        <span class="directory-row-title">Riya Sharma</span>
+                        <span class="directory-row-subtitle">riya.sharma@college.edu • CS2026042</span>
+                    </div>
+                    <button class="btn btn-secondary" style="padding: 4px 8px; font-size: 10px;" onclick="fillDirectoryPreset(&#39;riya.sharma@college.edu&#39;, &#39;student&#39;)">Select</button>
+                </div>
+            
+                <div class="directory-row">
+                    <div class="directory-row-info">
+                        <span class="directory-row-title">Rahul Sharma</span>
+                        <span class="directory-row-subtitle">rahul.sharma@college.edu • CS2026001</span>
+                    </div>
+                    <button class="btn btn-secondary" style="padding: 4px 8px; font-size: 10px;" onclick="fillDirectoryPreset(&#39;rahul.sharma@college.edu&#39;, &#39;student&#39;)">Select</button>
+                </div>
+            
+                <div class="directory-row">
+                    <div class="directory-row-info">
+                        <span class="directory-row-title">Priya Nair</span>
+                        <span class="directory-row-subtitle">priya.nair@college.edu • CS2026002</span>
+                    </div>
+                    <button class="btn btn-secondary" style="padding: 4px 8px; font-size: 10px;" onclick="fillDirectoryPreset(&#39;priya.nair@college.edu&#39;, &#39;student&#39;)">Select</button>
+                </div>
+            
+                <div class="directory-row">
+                    <div class="directory-row-info">
+                        <span class="directory-row-title">Arjun Reddy</span>
+                        <span class="directory-row-subtitle">arjun.reddy@college.edu • CS2026003</span>
+                    </div>
+                    <button class="btn btn-secondary" style="padding: 4px 8px; font-size: 10px;" onclick="fillDirectoryPreset(&#39;arjun.reddy@college.edu&#39;, &#39;student&#39;)">Select</button>
+                </div>
+            
+                <div class="directory-row">
+                    <div class="directory-row-info">
+                        <span class="directory-row-title">Sneha K</span>
+                        <span class="directory-row-subtitle">sneha.k@college.edu • CS2026004</span>
+                    </div>
+                    <button class="btn btn-secondary" style="padding: 4px 8px; font-size: 10px;" onclick="fillDirectoryPreset(&#39;sneha.k@college.edu&#39;, &#39;student&#39;)">Select</button>
+                </div>
+            
+                <div class="directory-row">
+                    <div class="directory-row-info">
+                        <span class="directory-row-title">Rohan Patel</span>
+                        <span class="directory-row-subtitle">rohan.patel@college.edu • CS2026005</span>
+                    </div>
+                    <button class="btn btn-secondary" style="padding: 4px 8px; font-size: 10px;" onclick="fillDirectoryPreset(&#39;rohan.patel@college.edu&#39;, &#39;student&#39;)">Select</button>
+                </div>
+            
+                <div class="directory-row">
+                    <div class="directory-row-info">
+                        <span class="directory-row-title">Kavya M</span>
+                        <span class="directory-row-subtitle">kavya.m@college.edu • CS2026006</span>
+                    </div>
+                    <button class="btn btn-secondary" style="padding: 4px 8px; font-size: 10px;" onclick="fillDirectoryPreset(&#39;kavya.m@college.edu&#39;, &#39;student&#39;)">Select</button>
+                </div>
+            
+                <div class="directory-row">
+                    <div class="directory-row-info">
+                        <span class="directory-row-title">Aditya Verma</span>
+                        <span class="directory-row-subtitle">aditya.verma@college.edu • CS2026007</span>
+                    </div>
+                    <button class="btn btn-secondary" style="padding: 4px 8px; font-size: 10px;" onclick="fillDirectoryPreset(&#39;aditya.verma@college.edu&#39;, &#39;student&#39;)">Select</button>
+                </div>
+            
+                <div class="directory-row">
+                    <div class="directory-row-info">
+                        <span class="directory-row-title">Ananya Singh</span>
+                        <span class="directory-row-subtitle">ananya.singh@college.edu • CS2026008</span>
+                    </div>
+                    <button class="btn btn-secondary" style="padding: 4px 8px; font-size: 10px;" onclick="fillDirectoryPreset(&#39;ananya.singh@college.edu&#39;, &#39;student&#39;)">Select</button>
+                </div>
+            
+                <div class="directory-row">
+                    <div class="directory-row-info">
+                        <span class="directory-row-title">Kabir Mehta</span>
+                        <span class="directory-row-subtitle">kabir.mehta@college.edu • CS2026009</span>
+                    </div>
+                    <button class="btn btn-secondary" style="padding: 4px 8px; font-size: 10px;" onclick="fillDirectoryPreset(&#39;kabir.mehta@college.edu&#39;, &#39;student&#39;)">Select</button>
+                </div>
+            
+                <div class="directory-row">
+                    <div class="directory-row-info">
+                        <span class="directory-row-title">Zoya Qureshi</span>
+                        <span class="directory-row-subtitle">zoya.qureshi@college.edu • CS2026010</span>
+                    </div>
+                    <button class="btn btn-secondary" style="padding: 4px 8px; font-size: 10px;" onclick="fillDirectoryPreset(&#39;zoya.qureshi@college.edu&#39;, &#39;student&#39;)">Select</button>
+                </div>
+            
+                <div class="directory-row">
+                    <div class="directory-row-info">
+                        <span class="directory-row-title">Devansh Dixit</span>
+                        <span class="directory-row-subtitle">devansh.d@college.edu • CS2026011</span>
+                    </div>
+                    <button class="btn btn-secondary" style="padding: 4px 8px; font-size: 10px;" onclick="fillDirectoryPreset(&#39;devansh.d@college.edu&#39;, &#39;student&#39;)">Select</button>
+                </div>
+            
+                <div class="directory-row">
+                    <div class="directory-row-info">
+                        <span class="directory-row-title">Ishita Verma</span>
+                        <span class="directory-row-subtitle">ishita.v@college.edu • CS2026012</span>
+                    </div>
+                    <button class="btn btn-secondary" style="padding: 4px 8px; font-size: 10px;" onclick="fillDirectoryPreset(&#39;ishita.v@college.edu&#39;, &#39;student&#39;)">Select</button>
+                </div>
+            
+                <div class="directory-row">
+                    <div class="directory-row-info">
+                        <span class="directory-row-title">Parth Shah</span>
+                        <span class="directory-row-subtitle">parth.s@college.edu • CS2026013</span>
+                    </div>
+                    <button class="btn btn-secondary" style="padding: 4px 8px; font-size: 10px;" onclick="fillDirectoryPreset(&#39;parth.s@college.edu&#39;, &#39;student&#39;)">Select</button>
+                </div>
+            
+                <div class="directory-row">
+                    <div class="directory-row-info">
+                        <span class="directory-row-title">Meera Nair</span>
+                        <span class="directory-row-subtitle">meera.n@college.edu • CS2026014</span>
+                    </div>
+                    <button class="btn btn-secondary" style="padding: 4px 8px; font-size: 10px;" onclick="fillDirectoryPreset(&#39;meera.n@college.edu&#39;, &#39;student&#39;)">Select</button>
+                </div>
+            
+                <div class="directory-row">
+                    <div class="directory-row-info">
+                        <span class="directory-row-title">Aditya Kapoor</span>
+                        <span class="directory-row-subtitle">aditya.k@college.edu • CS2026015</span>
+                    </div>
+                    <button class="btn btn-secondary" style="padding: 4px 8px; font-size: 10px;" onclick="fillDirectoryPreset(&#39;aditya.k@college.edu&#39;, &#39;student&#39;)">Select</button>
+                </div>
+            </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- MAIN ERP WORKSPACE CONTAINER -->
+    <div class="erp-container" id="main-erp-wrapper" style="display: flex;">
+        
+        <!-- SIDEBAR NAVIGATION -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="sidebar-logo-icon">
+                    <svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+                </div>
+                <div class="sidebar-logo-text">Attend<span>ify</span></div>
+            </div>
+
+            <!-- Menu list -->
+            <nav class="sidebar-menu" id="sidebar-navigation-menu">
+            <div class="menu-section-label">Academic Portal</div>
+            <a class="menu-item active" data-screen="student-dashboard" onclick="setScreen(&#39;student-dashboard&#39;)">
+                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 0 0 1 1h3m10-11l2 2m-2-2v10a1 1 0 0 1-1 1h-3m-6 0a1 1 0 0 0 1-1v-4a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v4a1 1 0 0 0 1 1m-6 0h6"></path></svg>
+                ERP Dashboard
+            </a>
+            <a class="menu-item" data-screen="student-attendance" onclick="setScreen(&#39;student-attendance&#39;)">
+                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M9 19v-6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2a2 2 0 0 0 2-2zm0 0V9a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-2a2 2 0 0 1-2-2zm9-10v10a2 2 0 0 0 2 2h2a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-2a2 2 0 0 0-2 2z"></path></svg>
+                Attendance Ledger
+            </a>
+            <a class="menu-item" data-screen="student-timetable" onclick="setScreen(&#39;student-timetable&#39;)">
+                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+                Weekly Scheduler
+            </a>
+            <a class="menu-item" data-screen="student-profile" onclick="setScreen(&#39;student-profile&#39;)">
+                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+                Security Profile
+            </a>
+        </nav>
+
+            <!-- Bottom profile card -->
+            <div class="sidebar-user-card">
+                <img src="./Attendify - Enterprise Smart Attendance ERP_files/photo-1534528741775-53994a69daeb" alt="User Profile" class="sidebar-avatar" id="sidebar-avatar-img">
+                <div class="sidebar-user-info">
+                    <div class="sidebar-username" id="sidebar-username-lbl">Riya Sharma</div>
+                    <div class="sidebar-user-role" id="sidebar-user-role-lbl">USN ID: CS2026042</div>
+                </div>
+                <a href="file:///C:/Users/bhuva/Downloads/smart%20attendence/index.html#" onclick="handleLogout()" style="color: rgba(255,255,255,0.4); display: flex; align-items: center; cursor: pointer;">
+                    <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"></path></svg>
+                </a>
+            </div>
+        </aside>
+
+        <!-- MAIN VIEWPORT -->
+        <main class="main-viewport">
+            
+            <!-- TOP WORKSPACE HEADER -->
+            <header class="top-header">
+                <div class="top-header-title" id="top-title-viewport">Student Proximity Portal</div>
+                
+                <div class="top-header-actions">
+                    <div class="system-status-indicator">
+                        <span class="status-dot active" id="header-status-dot" style="background-color: var(--warning-text);"></span>
+                        <span id="header-class-state" style="font-weight: 700;">Offline Simulator</span>
+                    </div>
+                </div>
+            </header>
+
+            <!-- DYNAMIC SCROLL CONTAINER -->
+            <div class="content-wrapper">
+
+                <!-- SECURITY ERROR WARNINGS -->
+                <!-- 1. UNAUTHORIZED DEVICE ALERT -->
+                <div class="alert-box alert-box-danger" id="alert-proxy-unauthorized">
+                    <span class="alert-box-icon">⚠️</span>
+                    <div class="alert-box-content">
+                        <div class="alert-box-title">Unauthorized Device Detected [SECURITY_COLLISION]</div>
+                        <div class="alert-box-desc">Cryptographic UUID key signature does not match paired registrar values. Access denied to secure attendance records. Potential proxy spoof logged.</div>
+                    </div>
+                    <button class="btn btn-secondary" style="padding: 4px 8px; font-size: 10px;" onclick="dismissSecurityAlerts()">Dismiss</button>
+                </div>
+
+                <!-- 2. RANGE VERIFICATION ALERT -->
+                <div class="alert-box alert-box-danger" id="alert-proxy-range">
+                    <span class="alert-box-icon">⚠️</span>
+                    <div class="alert-box-content">
+                        <div class="alert-box-title">Out of Valid Attendance Range [RSSI_THRESHOLD_ERR]</div>
+                        <div class="alert-box-desc">Classroom BLE beacon attenuation limits exceeded (Calculated distance &gt; 3.0m). Student verified outside Room 402 classroom parameters.</div>
+                    </div>
+                    <button class="btn btn-secondary" style="padding: 4px 8px; font-size: 10px;" onclick="dismissSecurityAlerts()">Dismiss</button>
+                </div>
+
+                <!-- 3. FACE VERIFICATION FAILURE ALERT -->
+                <div class="alert-box alert-box-danger" id="alert-proxy-biometric">
+                    <span class="alert-box-icon">⚠️</span>
+                    <div class="alert-box-content">
+                        <div class="alert-box-title">Face Verification Failed [BIOMETRIC_MISMATCH]</div>
+                        <div class="alert-box-desc">Real-time facial contour tracking confidence index fell below 90% threshold. Biometrics authentication rejected. Defaulter incident reported.</div>
+                    </div>
+                    <button class="btn btn-secondary" style="padding: 4px 8px; font-size: 10px;" onclick="dismissSecurityAlerts()">Dismiss</button>
+                </div>
+
+                <!-- 1. SCREEN: STUDENT DASHBOARD -->
+                <div class="screen active" id="screen-student-dashboard">
+                    
+                    <!-- Status Strip Panel -->
+                    <div class="status-strip">
+                        <div class="status-strip-item">
+                            <span class="status-lbl">Bluetooth:</span>
+                            <span class="badge badge-danger" id="strip-bt">Disabled</span>
+                        </div>
+                        <div class="status-strip-item">
+                            <span class="status-lbl">Beacon:</span>
+                            <span class="badge badge-warning" id="strip-beacon">Searching</span>
+                        </div>
+                        <div class="status-strip-item">
+                            <span class="status-lbl">RSSI Signal:</span>
+                            <span style="font-weight: 700; color: var(--slate-900);" id="strip-rssi">N/A</span>
+                        </div>
+                        <div class="status-strip-item">
+                            <span class="status-lbl">Face Scanner:</span>
+                            <span class="badge badge-warning" id="strip-face">Inactive</span>
+                        </div>
+                        <div class="status-strip-item">
+                            <span class="status-lbl">Firebase DB:</span>
+                            <span class="badge badge-info" id="strip-firebase" style="background-color: var(--warning-bg); color: var(--warning-text);">Offline Emulator</span>
+                        </div>
+                    </div>
+
+                    <!-- Metrics Grid -->
+                    <div class="metrics-grid">
+                        <div class="metric-card">
+                            <span class="metric-label">Subject Attendance</span>
+                            <span class="metric-value primary" id="std-dash-percentage">90.4%</span>
+                            <span class="metric-helper" id="std-dash-percentage-desc" style="color: rgb(16, 185, 129);">● Above safe ERP threshold (75%)</span>
+                        </div>
+                        <div class="metric-card">
+                            <span class="metric-label">Lectures Present</span>
+                            <span class="metric-value success" id="std-dash-present">47</span>
+                            <span class="metric-helper">Logged via proximity sync</span>
+                        </div>
+                        <div class="metric-card">
+                            <span class="metric-label">Lectures Missed</span>
+                            <span class="metric-value danger" id="std-dash-absent">5</span>
+                            <span class="metric-helper">Requires administrative review</span>
+                        </div>
+                        <div class="metric-card">
+                            <span class="metric-label">Compliance Code</span>
+                            <span class="metric-value warning" id="std-dash-status-lbl" style="color: var(--slate-900);">SECURE</span>
+                            <span class="metric-helper">No biometric fraud alert flags</span>
+                        </div>
+                    </div>
+
+                    <!-- Dashboard Grid layout -->
+                    <div class="dashboard-grid">
+                        
+                        <!-- Left Block: Proximity Flow steps -->
+                        <div class="card">
+                            <div class="card-title">
+                                <span>Real-time Beacon Proximity Authorization Flow</span>
+                                <span class="badge badge-info" id="wizard-flow-badge">Scan Inactive</span>
+                            </div>
+                            
+                            <p style="font-size: 12.5px; color: var(--slate-500); margin-bottom: 20px; line-height: 1.5;">Follow the workflow wizard stages below. Attendance is registered locally and synced to Firebase only when both proximity beacon verification and face biometrics are verified.</p>
+                            
+                            <div class="flow-wizard" id="attendance-flow-wizard">
+                                <div class="flow-step" id="step-1">
+                                    <div class="flow-step-icon">1</div>
+                                    <div class="flow-step-content">
+                                        <div class="flow-step-title">Bluetooth Transceiver Activation</div>
+                                        <div class="flow-step-desc" id="desc-step-1">Inactive. Awaiting client authorization.</div>
+                                    </div>
+                                </div>
+                                <div class="flow-step" id="step-2">
+                                    <div class="flow-step-icon">2</div>
+                                    <div class="flow-step-content">
+                                        <div class="flow-step-title">Scanning Classroom Beacon</div>
+                                        <div class="flow-step-desc" id="desc-step-2">Inactive. Scanning pending.</div>
+                                    </div>
+                                </div>
+                                <div class="flow-step" id="step-3">
+                                    <div class="flow-step-icon">3</div>
+                                    <div class="flow-step-content">
+                                        <div class="flow-step-title">Beacon Proximity Signal Capture</div>
+                                        <div class="flow-step-desc" id="desc-step-3">Inactive. Parse pending.</div>
+                                    </div>
+                                </div>
+                                <div class="flow-step" id="step-4">
+                                    <div class="flow-step-icon">4</div>
+                                    <div class="flow-step-content">
+                                        <div class="flow-step-title">Student Registered Device Match</div>
+                                        <div class="flow-step-desc" id="desc-step-4">Inactive. Verification pending.</div>
+                                    </div>
+                                </div>
+                                <div class="flow-step" id="step-5">
+                                    <div class="flow-step-icon">5</div>
+                                    <div class="flow-step-content">
+                                        <div class="flow-step-title">Classroom Wi-Fi Network Validation</div>
+                                        <div class="flow-step-desc" id="desc-step-5">Inactive. Network pending.</div>
+                                    </div>
+                                </div>
+                                <div class="flow-step" id="step-6">
+                                    <div class="flow-step-icon">6</div>
+                                    <div class="flow-step-content">
+                                        <div class="flow-step-title">Face Verification Module handshake</div>
+                                        <div class="flow-step-desc" id="desc-step-6">Inactive. Scanning biometrics...</div>
+                                    </div>
+                                </div>
+                                <div class="flow-step" id="step-7">
+                                    <div class="flow-step-icon">7</div>
+                                    <div class="flow-step-content">
+                                        <div class="flow-step-title">Student Identity Confirmation</div>
+                                        <div class="flow-step-desc" id="desc-step-7">Inactive. Confirming name...</div>
+                                    </div>
+                                </div>
+                                <div class="flow-step" id="step-8">
+                                    <div class="flow-step-icon">8</div>
+                                    <div class="flow-step-content">
+                                        <div class="flow-step-title">Firebase Database synchronization</div>
+                                        <div class="flow-step-desc" id="desc-step-8">Inactive. Queueing ledger...</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Right Block: Biometric card & Predictions -->
+                        <div>
+                            <!-- Biometric Webcam Card -->
+                            <div class="card" style="padding: 20px;">
+                                <div class="card-title">Face Verification Module</div>
+                                
+                                <div class="face-scanner-wrapper">
+                                    <div class="face-scanner-box" id="webcam-scanner-box">
+                                        <video id="webcam-feed" autoplay="" playsinline="" style="display: none;"></video>
+                                        <canvas id="biometric-fallback-canvas" width="200" height="200" style="display: block;"></canvas>
+                                        
+                                        <!-- brackets HUD -->
+                                        <div class="scanner-bracket tl"></div>
+                                        <div class="scanner-bracket tr"></div>
+                                        <div class="scanner-bracket bl"></div>
+                                        <div class="scanner-bracket br"></div>
+                                        
+                                        <!-- scan line -->
+                                        <div class="scanner-line" id="webcam-scan-line" style="display: none;"></div>
+                                    </div>
+                                    
+                                    <div class="face-scanner-status-lbl" id="face-scanner-status-text">Awaiting Proximity Check</div>
+                                </div>
+
+                                <div style="display: flex; gap: 8px;">
+                                    <button class="btn btn-secondary btn-block" style="font-size: 11px;" id="btn-request-webcam" onclick="initializeWebcam()">
+                                        <span>Trigger Camera Feed</span>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Attendance Prediction Card -->
+                            <div class="card" id="student-prediction-card">
+                                <div class="card-title">Compliance Prediction Risk Analysis</div>
+                                <div style="background-color: var(--primary-light); border: 1px solid rgba(37,99,235,0.15); border-radius: var(--border-radius); padding: 14px; font-size: 12px; color: var(--info-text); line-height: 1.5;">
+                                    <strong style="display: block; margin-bottom: 4px;" id="predict-title">Predictive Status: SECURE</strong>
+                                    <span id="predict-desc">Excellent consistency. Even if you miss all remaining 8 lectures, your compliance index will remain above 75%. No risk flagged.</span>
+                                </div>
+                            </div>
+
+                            <!-- Today's Schedule -->
+                            <div class="card">
+                                <div class="card-title">Today's Class Schedule</div>
+                                <div id="std-dash-schedule-list">
+            <div class="timetable-grid active-lec">
+                <div class="timetable-time-block">12:00 PM</div>
+                <div class="timetable-body-block">
+                    <div style="display: flex; justify-content: space-between;">
+                        <span class="timetable-sub-name">Artificial Intelligence</span>
+                        <span class="badge badge-info">Ongoing Now</span>
+                    </div>
+                    <div class="timetable-sub-desc">CS-302 • Room 402 • Faculty Assigned: Dr. Thorne</div>
+                </div>
+            </div>
+        
+            <div class="timetable-grid ">
+                <div class="timetable-time-block">02:00 PM</div>
+                <div class="timetable-body-block">
+                    <div style="display: flex; justify-content: space-between;">
+                        <span class="timetable-sub-name">Electrical Engineering</span>
+                        <span class="badge badge-secondary" style="background: var(--slate-200); color: var(--slate-800);">Scheduled</span>
+                    </div>
+                    <div class="timetable-sub-desc">CS-310 • Room 205 • Faculty Assigned: Dr. Thorne</div>
+                </div>
+            </div>
+        </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- 2. SCREEN: STUDENT ATTENDANCE LEDGER -->
+                <div class="screen" id="screen-student-attendance">
+                    <div class="card">
+                        <div class="card-title">
+                            <span>Subject-Wise Attendance Ledger</span>
+                            <div class="search-block" style="margin-bottom: 0; gap: 8px;">
+                                <input type="text" class="form-control" style="max-width: 250px; font-size: 12px; padding: 6px 12px;" id="std-ledger-search" placeholder="Search course..." onkeyup="filterStudentLedger()">
+                            </div>
+                        </div>
+                        
+                        <div class="table-responsive">
+                            <table class="table" id="student-ledger-table">
+                                <thead>
+                                    <tr>
+                                        <th class="sortable" onclick="sortTable(&#39;student-ledger-table&#39;, 0)">Course Code</th>
+                                        <th class="sortable" onclick="sortTable(&#39;student-ledger-table&#39;, 1)">Course Description</th>
+                                        <th class="sortable" onclick="sortTable(&#39;student-ledger-table&#39;, 2)">Instructor</th>
+                                        <th class="sortable" onclick="sortTable(&#39;student-ledger-table&#39;, 3)">Attended</th>
+                                        <th class="sortable" onclick="sortTable(&#39;student-ledger-table&#39;, 4)">Scheduled</th>
+                                        <th class="sortable sort-asc" onclick="sortTable(&#39;student-ledger-table&#39;, 5)">Compliance Rate</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="student-attendance-table-body">
+            <tr style="display: none;">
+                <td style="font-weight: 700; color: var(--primary);">CS-302</td>
+                <td style="font-weight: 600;">Artificial Intelligence &amp; ML</td>
+                <td>Dr. Aris Thorne</td>
+                <td>11</td>
+                <td>12</td>
+                <td style="font-weight: 700;">
+                    <span style="display: flex; align-items: center; gap: 8px;">
+                        91.7%
+                        <span class="badge badge-success" style="font-size: 9px; padding: 2px 6px;">Compliant</span>
+                    </span>
+                </td>
+            </tr>
+        
+            <tr style="display: none;">
+                <td style="font-weight: 700; color: var(--primary);">CS-304</td>
+                <td style="font-weight: 600;">Python Programming</td>
+                <td>Dr. Devendra Kumar</td>
+                <td>9</td>
+                <td>11</td>
+                <td style="font-weight: 700;">
+                    <span style="display: flex; align-items: center; gap: 8px;">
+                        81.8%
+                        <span class="badge badge-warning" style="font-size: 9px; padding: 2px 6px;">Compliant</span>
+                    </span>
+                </td>
+            </tr>
+        
+            <tr>
+                <td style="font-weight: 700; color: var(--primary);">CS-306</td>
+                <td style="font-weight: 600;">Engineering Mathematics</td>
+                <td>Prof. Raghavan Rao</td>
+                <td>8</td>
+                <td>10</td>
+                <td style="font-weight: 700;">
+                    <span style="display: flex; align-items: center; gap: 8px;">
+                        80.0%
+                        <span class="badge badge-warning" style="font-size: 9px; padding: 2px 6px;">Compliant</span>
+                    </span>
+                </td>
+            </tr>
+        
+            <tr style="display: none;">
+                <td style="font-weight: 700; color: var(--primary);">CS-308</td>
+                <td style="font-weight: 600;">Computer Communications &amp; Networks</td>
+                <td>Dr. A. Thorne</td>
+                <td>8</td>
+                <td>10</td>
+                <td style="font-weight: 700;">
+                    <span style="display: flex; align-items: center; gap: 8px;">
+                        80.0%
+                        <span class="badge badge-warning" style="font-size: 9px; padding: 2px 6px;">Compliant</span>
+                    </span>
+                </td>
+            </tr>
+        
+            <tr>
+                <td style="font-weight: 700; color: var(--primary);">CS-310</td>
+                <td style="font-weight: 600;">Electrical Engineering</td>
+                <td>Prof. S. Sen</td>
+                <td>7</td>
+                <td>9</td>
+                <td style="font-weight: 700;">
+                    <span style="display: flex; align-items: center; gap: 8px;">
+                        77.8%
+                        <span class="badge badge-warning" style="font-size: 9px; padding: 2px 6px;">Compliant</span>
+                    </span>
+                </td>
+            </tr>
+        </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="dashboard-grid">
+                        <!-- Heatmap -->
+                        <div class="card">
+                            <div class="card-title">Monthly Proximity Log Grid (May 2026)</div>
+                            <div class="heatmap-container" id="student-heatmap-container" style="display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px;">
+                                <div class="heatmap-day-label">M</div>
+                                <div class="heatmap-day-label">T</div>
+                                <div class="heatmap-day-label">W</div>
+                                <div class="heatmap-day-label">T</div>
+                                <div class="heatmap-day-label">F</div>
+                                <div class="heatmap-day-label">S</div>
+                                <div class="heatmap-day-label">S</div>
+                                <!-- Heatmap day blocks will be populated dynamically -->
+                            <div title="May 1: Weekend" style="aspect-ratio: 1 / 1; border-radius: 3px; position: relative; background-color: rgb(226, 232, 240);"></div><div title="May 2: Weekend" style="aspect-ratio: 1 / 1; border-radius: 3px; position: relative; background-color: rgb(226, 232, 240);"></div><div title="May 3: Proximity Sync Marked Present" style="aspect-ratio: 1 / 1; border-radius: 3px; position: relative; background-color: rgb(16, 185, 129);"></div><div title="May 4: Proximity Sync Marked Present" style="aspect-ratio: 1 / 1; border-radius: 3px; position: relative; background-color: rgb(16, 185, 129);"></div><div title="May 5: Proximity Sync Marked Present" style="aspect-ratio: 1 / 1; border-radius: 3px; position: relative; background-color: rgb(16, 185, 129);"></div><div title="May 6: Proximity Sync Marked Present" style="aspect-ratio: 1 / 1; border-radius: 3px; position: relative; background-color: rgb(16, 185, 129);"></div><div title="May 7: Proximity Sync Marked Present" style="aspect-ratio: 1 / 1; border-radius: 3px; position: relative; background-color: rgb(16, 185, 129);"></div><div title="May 8: Weekend" style="aspect-ratio: 1 / 1; border-radius: 3px; position: relative; background-color: rgb(226, 232, 240);"></div><div title="May 9: Weekend" style="aspect-ratio: 1 / 1; border-radius: 3px; position: relative; background-color: rgb(226, 232, 240);"></div><div title="May 10: Proximity Sync Marked Present" style="aspect-ratio: 1 / 1; border-radius: 3px; position: relative; background-color: rgb(16, 185, 129);"></div><div title="May 11: Absent Defaulter" style="aspect-ratio: 1 / 1; border-radius: 3px; position: relative; background-color: rgb(239, 68, 68);"></div><div title="May 12: Proximity Sync Marked Present" style="aspect-ratio: 1 / 1; border-radius: 3px; position: relative; background-color: rgb(16, 185, 129);"></div><div title="May 13: Proximity Sync Marked Present" style="aspect-ratio: 1 / 1; border-radius: 3px; position: relative; background-color: rgb(16, 185, 129);"></div><div title="May 14: Proximity Sync Marked Present" style="aspect-ratio: 1 / 1; border-radius: 3px; position: relative; background-color: rgb(16, 185, 129);"></div><div title="May 15: Weekend" style="aspect-ratio: 1 / 1; border-radius: 3px; position: relative; background-color: rgb(226, 232, 240);"></div><div title="May 16: Weekend" style="aspect-ratio: 1 / 1; border-radius: 3px; position: relative; background-color: rgb(226, 232, 240);"></div><div title="May 17: Proximity Sync Marked Present" style="aspect-ratio: 1 / 1; border-radius: 3px; position: relative; background-color: rgb(16, 185, 129);"></div><div title="May 18: Proximity Sync Marked Present" style="aspect-ratio: 1 / 1; border-radius: 3px; position: relative; background-color: rgb(16, 185, 129);"></div><div title="May 19: Absent Defaulter" style="aspect-ratio: 1 / 1; border-radius: 3px; position: relative; background-color: rgb(239, 68, 68);"></div><div title="May 20: Proximity Sync Marked Present" style="aspect-ratio: 1 / 1; border-radius: 3px; position: relative; background-color: rgb(16, 185, 129);"></div><div title="May 21: Proximity Sync Marked Present" style="aspect-ratio: 1 / 1; border-radius: 3px; position: relative; background-color: rgb(16, 185, 129);"></div><div title="May 22: Weekend" style="aspect-ratio: 1 / 1; border-radius: 3px; position: relative; background-color: rgb(226, 232, 240);"></div><div title="May 23: Weekend" style="aspect-ratio: 1 / 1; border-radius: 3px; position: relative; background-color: rgb(226, 232, 240);"></div><div title="May 24: Proximity Sync Marked Present" style="aspect-ratio: 1 / 1; border-radius: 3px; position: relative; background-color: rgb(16, 185, 129);"></div><div title="May 25: Proximity Sync Marked Present" style="aspect-ratio: 1 / 1; border-radius: 3px; position: relative; background-color: rgb(16, 185, 129);"></div><div title="May 26: Proximity Sync Marked Present" style="aspect-ratio: 1 / 1; border-radius: 3px; position: relative; background-color: rgb(16, 185, 129);"></div><div title="May 27: Absent Defaulter" style="aspect-ratio: 1 / 1; border-radius: 3px; position: relative; background-color: rgb(239, 68, 68);"></div><div title="May 28: Proximity Sync Marked Present" style="aspect-ratio: 1 / 1; border-radius: 3px; position: relative; background-color: rgb(16, 185, 129);"></div><div title="May 29: Weekend" style="aspect-ratio: 1 / 1; border-radius: 3px; position: relative; background-color: rgb(226, 232, 240);"></div><div title="May 30: Weekend" style="aspect-ratio: 1 / 1; border-radius: 3px; position: relative; background-color: rgb(226, 232, 240);"></div><div title="May 31: Proximity Sync Marked Present" style="aspect-ratio: 1 / 1; border-radius: 3px; position: relative; background-color: rgb(16, 185, 129);"></div></div>
+                        </div>
+
+                        <!-- Proximity checklist logs -->
+                        <div class="card">
+                            <div class="card-title">Security Hardware Event Logs</div>
+                            <div style="max-height: 240px; overflow-y: auto;" id="student-hardware-logs">
+                <div style="font-size: 11px; padding: 6px 0; border-bottom: 1px solid var(--slate-200); display: flex; justify-content: space-between;">
+                    <span style="color: var(--slate-700); font-weight: 500;">Authorized session for Riya Sharma. Proximity modules initialized.</span>
+                    <span style="font-family: monospace; color: var(--slate-500);">11:32 PM</span>
+                </div>
+            
+                <div style="font-size: 11px; padding: 6px 0; border-bottom: 1px solid var(--slate-200); display: flex; justify-content: space-between;">
+                    <span style="color: var(--slate-700); font-weight: 500;">Authorized session for Arjun Reddy. Proximity modules initialized.</span>
+                    <span style="font-family: monospace; color: var(--slate-500);">11:29 PM</span>
+                </div>
+            
+                <div style="font-size: 11px; padding: 6px 0; border-bottom: 1px solid var(--slate-200); display: flex; justify-content: space-between;">
+                    <span style="color: var(--slate-700); font-weight: 500;">Authorized session for Riya Sharma. Proximity modules initialized.</span>
+                    <span style="font-family: monospace; color: var(--slate-500);">11:28 PM</span>
+                </div>
+            
+                <div style="font-size: 11px; padding: 6px 0; border-bottom: 1px solid var(--slate-200); display: flex; justify-content: space-between;">
+                    <span style="color: var(--slate-700); font-weight: 500;">Developer Simulator: Injecting OUT OF RANGE RSSI deviation...</span>
+                    <span style="font-family: monospace; color: var(--slate-500);">11:23 PM</span>
+                </div>
+            
+                <div style="font-size: 11px; padding: 6px 0; border-bottom: 1px solid var(--slate-200); display: flex; justify-content: space-between;">
+                    <span style="color: var(--slate-700); font-weight: 500;">Developer Simulator: Injecting BIOMETRIC SPOOF failure threat...</span>
+                    <span style="font-family: monospace; color: var(--slate-500);">11:23 PM</span>
+                </div>
+            
+                <div style="font-size: 11px; padding: 6px 0; border-bottom: 1px solid var(--slate-200); display: flex; justify-content: space-between;">
+                    <span style="color: var(--slate-700); font-weight: 500;">Classroom Match Confirmed (Room 402 Proximity Sync)</span>
+                    <span style="font-family: monospace; color: var(--slate-500);">11:23 PM</span>
+                </div>
+            
+                <div style="font-size: 11px; padding: 6px 0; border-bottom: 1px solid var(--slate-200); display: flex; justify-content: space-between;">
+                    <span style="color: var(--slate-700); font-weight: 500;">Registered Device Verified (Signature: Valid, MAC: A1-D4-88-C3-AA-09)</span>
+                    <span style="font-family: monospace; color: var(--slate-500);">11:23 PM</span>
+                </div>
+            
+                <div style="font-size: 11px; padding: 6px 0; border-bottom: 1px solid var(--slate-200); display: flex; justify-content: space-between;">
+                    <span style="color: var(--slate-700); font-weight: 500;">Verifying Registered Device...</span>
+                    <span style="font-family: monospace; color: var(--slate-500);">11:23 PM</span>
+                </div>
+            
+                <div style="font-size: 11px; padding: 6px 0; border-bottom: 1px solid var(--slate-200); display: flex; justify-content: space-between;">
+                    <span style="color: var(--slate-700); font-weight: 500;">Classroom Beacon Detected (Room 402 AI, Beacon_A42, RSSI: -54dBm)</span>
+                    <span style="font-family: monospace; color: var(--slate-500);">11:23 PM</span>
+                </div>
+            
+                <div style="font-size: 11px; padding: 6px 0; border-bottom: 1px solid var(--slate-200); display: flex; justify-content: space-between;">
+                    <span style="color: var(--slate-700); font-weight: 500;">Scanning for Classroom Beacon...</span>
+                    <span style="font-family: monospace; color: var(--slate-500);">11:23 PM</span>
+                </div>
+            
+                <div style="font-size: 11px; padding: 6px 0; border-bottom: 1px solid var(--slate-200); display: flex; justify-content: space-between;">
+                    <span style="color: var(--slate-700); font-weight: 500;">Attendance Marked Successfully</span>
+                    <span style="font-family: monospace; color: var(--slate-500);">11:22 PM</span>
+                </div>
+            
+                <div style="font-size: 11px; padding: 6px 0; border-bottom: 1px solid var(--slate-200); display: flex; justify-content: space-between;">
+                    <span style="color: var(--slate-700); font-weight: 500;">Face Verification Successful (Confidence: 99.4%)</span>
+                    <span style="font-family: monospace; color: var(--slate-500);">11:22 PM</span>
+                </div>
+            
+                <div style="font-size: 11px; padding: 6px 0; border-bottom: 1px solid var(--slate-200); display: flex; justify-content: space-between;">
+                    <span style="color: var(--slate-700); font-weight: 500;">Verifying Student Identity...</span>
+                    <span style="font-family: monospace; color: var(--slate-500);">11:22 PM</span>
+                </div>
+            
+                <div style="font-size: 11px; padding: 6px 0; border-bottom: 1px solid var(--slate-200); display: flex; justify-content: space-between;">
+                    <span style="color: var(--slate-700); font-weight: 500;">Classroom Match Confirmed (Room 402 Proximity Sync)</span>
+                    <span style="font-family: monospace; color: var(--slate-500);">11:22 PM</span>
+                </div>
+            
+                <div style="font-size: 11px; padding: 6px 0; border-bottom: 1px solid var(--slate-200); display: flex; justify-content: space-between;">
+                    <span style="color: var(--slate-700); font-weight: 500;">Registered Device Verified (Signature: Valid, MAC: A1-D4-88-C3-AA-09)</span>
+                    <span style="font-family: monospace; color: var(--slate-500);">11:22 PM</span>
+                </div>
+            
+                <div style="font-size: 11px; padding: 6px 0; border-bottom: 1px solid var(--slate-200); display: flex; justify-content: space-between;">
+                    <span style="color: var(--slate-700); font-weight: 500;">Verifying Registered Device...</span>
+                    <span style="font-family: monospace; color: var(--slate-500);">11:22 PM</span>
+                </div>
+            
+                <div style="font-size: 11px; padding: 6px 0; border-bottom: 1px solid var(--slate-200); display: flex; justify-content: space-between;">
+                    <span style="color: var(--slate-700); font-weight: 500;">Classroom Beacon Detected (Room 402 AI, Beacon_A42, RSSI: -54dBm)</span>
+                    <span style="font-family: monospace; color: var(--slate-500);">11:22 PM</span>
+                </div>
+            
+                <div style="font-size: 11px; padding: 6px 0; border-bottom: 1px solid var(--slate-200); display: flex; justify-content: space-between;">
+                    <span style="color: var(--slate-700); font-weight: 500;">Scanning for Classroom Beacon...</span>
+                    <span style="font-family: monospace; color: var(--slate-500);">11:22 PM</span>
+                </div>
+            
+                <div style="font-size: 11px; padding: 6px 0; border-bottom: 1px solid var(--slate-200); display: flex; justify-content: space-between;">
+                    <span style="color: var(--slate-700); font-weight: 500;">Bluetooth Enabled Successfully</span>
+                    <span style="font-family: monospace; color: var(--slate-500);">11:22 PM</span>
+                </div>
+            
+                <div style="font-size: 11px; padding: 6px 0; border-bottom: 1px solid var(--slate-200); display: flex; justify-content: space-between;">
+                    <span style="color: var(--slate-700); font-weight: 500;">Authorized session for Rahul Sharma. Proximity modules initialized.</span>
+                    <span style="font-family: monospace; color: var(--slate-500);">11:22 PM</span>
+                </div>
+            
+                <div style="font-size: 11px; padding: 6px 0; border-bottom: 1px solid var(--slate-200); display: flex; justify-content: space-between;">
+                    <span style="color: var(--slate-700); font-weight: 500;">Awaiting classroom proximity telemetry scan.</span>
+                    <span style="font-family: monospace; color: var(--slate-500);">09:08 AM</span>
+                </div>
+            
+                <div style="font-size: 11px; padding: 6px 0; border-bottom: 1px solid var(--slate-200); display: flex; justify-content: space-between;">
+                    <span style="color: var(--slate-700); font-weight: 500;">Connected to WiFi Match: Campus_Secure_5G.</span>
+                    <span style="font-family: monospace; color: var(--slate-500);">09:05 AM</span>
+                </div>
+            
+                <div style="font-size: 11px; padding: 6px 0; border-bottom: 1px solid var(--slate-200); display: flex; justify-content: space-between;">
+                    <span style="color: var(--slate-700); font-weight: 500;">Bluetooth beacon operational sync verified.</span>
+                    <span style="font-family: monospace; color: var(--slate-500);">09:04 AM</span>
+                </div>
+            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 3. SCREEN: STUDENT TIMETABLE SCHEDULER -->
+                <div class="screen" id="screen-student-timetable">
+                    <div class="card">
+                        <div class="card-title">
+                            <span>University Academic Timetable</span>
+                            <div style="display: flex; gap: 4px;" id="timetable-day-selector">
+                                <button class="btn btn-secondary" style="padding: 4px 10px; font-size: 11px;" onclick="setTimetableDay(&#39;Mon&#39;)">Mon</button>
+                                <button class="btn btn-secondary" style="padding: 4px 10px; font-size: 11px;" onclick="setTimetableDay(&#39;Tue&#39;)">Tue</button>
+                                <button class="btn btn-primary" style="padding: 4px 10px; font-size: 11px;" onclick="setTimetableDay(&#39;Wed&#39;)">Wed</button>
+                                <button class="btn btn-secondary" style="padding: 4px 10px; font-size: 11px;" onclick="setTimetableDay(&#39;Thu&#39;)">Thu</button>
+                                <button class="btn btn-secondary" style="padding: 4px 10px; font-size: 11px;" onclick="setTimetableDay(&#39;Fri&#39;)">Fri</button>
+                            </div>
+                        </div>
+
+                        <div id="timetable-slots-view" style="margin-top: 20px;">
+            <div class="timetable-grid active-lec" style="margin-bottom: 20px;">
+                <div class="timetable-time-block">12:00 PM<br><span style="font-size: 9px; color: var(--slate-500); font-weight: normal;">1.5 hrs</span></div>
+                <div class="timetable-body-block">
+                    <div style="display: flex; justify-content: space-between; align-items: center;">
+                        <span class="timetable-sub-name">Artificial Intelligence</span>
+                        <span class="badge badge-info">Lecture Active</span>
+                    </div>
+                    <div class="timetable-sub-desc">Course Code: CS-302 • Location: Room 402 • Faculty Assigned: Dr. Aris Thorne</div>
+                </div>
+            </div>
+        
+            <div class="timetable-grid " style="margin-bottom: 20px;">
+                <div class="timetable-time-block">02:00 PM<br><span style="font-size: 9px; color: var(--slate-500); font-weight: normal;">1.5 hrs</span></div>
+                <div class="timetable-body-block">
+                    <div style="display: flex; justify-content: space-between; align-items: center;">
+                        <span class="timetable-sub-name">Electrical Engineering</span>
+                        <span class="badge badge-secondary" style="background: var(--slate-200); color: var(--slate-700);">Scheduled</span>
+                    </div>
+                    <div class="timetable-sub-desc">Course Code: CS-310 • Location: Room 205 • Faculty Assigned: Prof. S. Sen</div>
+                </div>
+            </div>
+        </div>
+                    </div>
+                </div>
+
+                <!-- 4. SCREEN: STUDENT REGISTERED PROFILE -->
+                <div class="screen" id="screen-student-profile">
+                    <div class="dashboard-grid">
+                        
+                        <div class="card">
+                            <div class="card-title">Student Profile Details</div>
+                            <div style="display: flex; gap: 24px; align-items: center; margin-bottom: 24px;">
+                                <img src="./Attendify - Enterprise Smart Attendance ERP_files/photo-1534528741775-53994a69daeb" alt="Avatar" style="width: 100px; height: 100px; border-radius: 50%; object-fit: cover; border: 3px solid var(--slate-200);" id="prof-std-avatar">
+                                <div>
+                                    <h2 style="font-family: Outfit; font-weight: 700;" id="prof-std-name">Riya Sharma</h2>
+                                    <p style="font-size: 13px; color: var(--slate-700); margin-top: 2px;" id="prof-std-usn">USN ID: CS2026042</p>
+                                    <p style="font-size: 13px; color: var(--slate-700);" id="prof-std-branch">Degree: B.Tech Computer Science (Sem VI)</p>
+                                </div>
+                            </div>
+
+                            <table class="table" style="border: 1px solid var(--slate-200); border-radius: 4px;">
+                                <tbody>
+                                    <tr>
+                                        <td style="font-weight: 600; width: 200px; background: var(--slate-50);">Official Email:</td>
+                                        <td id="prof-std-email">riya.sharma@college.edu</td>
+                                    </tr>
+                                    <tr>
+                                        <td style="font-weight: 600; background: var(--slate-50);">Paired MAC Address:</td>
+                                        <td style="font-family: monospace;" id="prof-std-mac">F4-6A-78-9B-CE-11</td>
+                                    </tr>
+                                    <tr>
+                                        <td style="font-weight: 600; background: var(--slate-50);">Security Key UUID:</td>
+                                        <td style="font-family: monospace;">UUID-8F9E4B-883A-4211-92BE-MOCK</td>
+                                    </tr>
+                                    <tr>
+                                        <td style="font-weight: 600; background: var(--slate-50);">Verification Status:</td>
+                                        <td><span class="badge badge-success" id="prof-std-status">HARDWARE_LOCKED</span></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <div class="card">
+                            <div class="card-title">Compliance Verification Protocols</div>
+                            <p style="font-size: 12.5px; color: var(--slate-500); line-height: 1.6; margin-bottom: 14px;">The smart proximity platform runs cryptographic integrity checks. The student's device coordinates are hashed against the local hardware router SSID and BLE transmitter decibels to counter external spoofers.</p>
+                            
+                            <div class="telemetry-item" style="margin-bottom: 12px;">
+                                <div class="telemetry-lbl">Proximity Threshold Range</div>
+                                <div class="telemetry-val">&lt; 3.0 Meters Maximum</div>
+                            </div>
+                            <div class="telemetry-item" style="margin-bottom: 12px;">
+                                <div class="telemetry-lbl">Campus Secure WiFi Match</div>
+                                <div class="telemetry-val" id="prof-std-wifi">Campus_Secure_5G Secure Network</div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- 5. SCREEN: FACULTY DASHBOARD -->
+                <div class="screen" id="screen-faculty-dashboard">
+                    <!-- Analytics widgets -->
+                    <div class="metrics-grid">
+                        <div class="metric-card">
+                            <span class="metric-label">Active Transmitters</span>
+                            <span class="metric-value primary">1 Beacon Broadcast</span>
+                            <span class="metric-helper" style="color: #10B981;">● Room 402 AI transmitter active</span>
+                        </div>
+                        <div class="metric-card">
+                            <span class="metric-label">Proximity Attendance Rates</span>
+                            <span class="metric-value success" id="fac-dash-present">42 / 45</span>
+                            <span class="metric-helper" id="fac-dash-attendance-rate">93.3% compliance registered</span>
+                        </div>
+                        <div class="metric-card">
+                            <span class="metric-label">Proxy Threat Alerts</span>
+                            <span class="metric-value danger" id="fac-dash-alerts">1 Flagged</span>
+                            <span class="metric-helper" style="color: #EF4444;" id="fac-dash-alert-desc">● MAC sharing detected</span>
+                        </div>
+                        <div class="metric-card">
+                            <span class="metric-label">Class Hours Logged</span>
+                            <span class="metric-value warning" style="color: var(--slate-900);">48 Hrs</span>
+                            <span class="metric-helper">This Semester VI</span>
+                        </div>
+                    </div>
+
+                    <div class="dashboard-grid">
+                        <!-- Chart metrics -->
+                        <div class="card">
+                            <div class="card-title">Weekly Attendance Analytics Trends</div>
+                            <div class="bar-chart-container" id="weekly-chart-holder">
+                                <div class="bar-col">
+                                    <div class="bar-box" style="height: 82%;" onclick="highlightBar(this)">
+                                        <span class="bar-tooltip">82%</span>
+                                    </div>
+                                    <span class="bar-label">Mon</span>
+                                </div>
+                                <div class="bar-col">
+                                    <div class="bar-box" style="height: 94%;" onclick="highlightBar(this)">
+                                        <span class="bar-tooltip">94%</span>
+                                    </div>
+                                    <span class="bar-label">Tue</span>
+                                </div>
+                                <div class="bar-col">
+                                    <div class="bar-box highlighted" style="height: 93%;" onclick="highlightBar(this)">
+                                        <span class="bar-tooltip">93%</span>
+                                    </div>
+                                    <span class="bar-label">Wed</span>
+                                </div>
+                                <div class="bar-col">
+                                    <div class="bar-box" style="height: 88%;" onclick="highlightBar(this)">
+                                        <span class="bar-tooltip">88%</span>
+                                    </div>
+                                    <span class="bar-label">Thu</span>
+                                </div>
+                                <div class="bar-col">
+                                    <div class="bar-box" style="height: 90%;" onclick="highlightBar(this)">
+                                        <span class="bar-tooltip">90%</span>
+                                    </div>
+                                    <span class="bar-label">Fri</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Active Classes -->
+                        <div>
+                            <div class="card">
+                                <div class="card-title">Live Active Lectures</div>
+                                <div class="telemetry-item" style="border-left: 4px solid var(--primary); margin-bottom: 12px; background: #fff;">
+                                    <div style="display: flex; justify-content: space-between; align-items: flex-start;">
+                                        <div>
+                                            <span class="badge badge-success" style="margin-bottom: 6px;">BROADCASTING</span>
+                                            <h4 style="font-weight: 700; font-size: 13.5px; color: var(--slate-900);" id="fac-active-subj">CS-302: Artificial Intelligence</h4>
+                                            <p style="font-size: 11px; color: var(--slate-500); margin-top: 2px;" id="fac-active-room">Room 402 • 12:00 PM - 01:30 PM</p>
+                                        </div>
+                                    </div>
+                                    <button class="btn btn-primary btn-block" style="padding: 6px; font-size: 11px; margin-top: 14px;" onclick="setScreen(&#39;faculty-live&#39;)">Open Live Roster Room</button>
+                                </div>
+                            </div>
+                            
+                            <!-- Low Attendance defaulters alerts board -->
+                            <div class="card" style="padding: 20px;">
+                                <div class="card-title" style="color: var(--danger-text);">Low Attendance Defaulters (&lt; 75%)</div>
+                                <div style="max-height: 180px; overflow-y: auto;" id="fac-defaulters-warning-list">
+                                    <!-- Low attendance student list dynamic -->
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- 6. SCREEN: FACULTY LIVE MONITORING ROOM -->
+                <div class="screen" id="screen-faculty-live">
+                    <div class="card">
+                        <div class="card-title" style="margin-bottom: 8px;">
+                            <span id="fac-live-title-header">Proximity Room Tracker (CS-302 AI • Room 402)</span>
+                            <span class="badge badge-success" id="fac-live-attendance-count">42 Detected</span>
+                        </div>
+                        <p style="font-size: 12px; color: var(--slate-500); margin-bottom: 18px;">Shows real-time hardware telemetry and facial biometric mapping scores from classrooms beacons. Use toggles to manually overrule logs.</p>
+
+                        <div class="search-block">
+                            <input type="text" class="form-control" id="fac-student-search-input" placeholder="Search student by name, USN roll number, or paired email..." onkeyup="handleStudentSearch()">
+                            <button class="btn btn-secondary" onclick="triggerNewStudentArrival()">
+                                <span>Simulate Proximity Entry</span>
+                            </button>
+                        </div>
+
+                        <div class="table-responsive">
+                            <table class="table" id="fac-live-roster-table">
+                                <thead>
+                                    <tr>
+                                        <th class="sortable" onclick="sortTable(&#39;fac-live-roster-table&#39;, 0)">Student USN</th>
+                                        <th class="sortable" onclick="sortTable(&#39;fac-live-roster-table&#39;, 1)">Full Name</th>
+                                        <th class="sortable" onclick="sortTable(&#39;fac-live-roster-table&#39;, 2)">RSSI Proximity</th>
+                                        <th class="sortable" onclick="sortTable(&#39;fac-live-roster-table&#39;, 3)">Device Signature</th>
+                                        <th class="sortable" onclick="sortTable(&#39;fac-live-roster-table&#39;, 4)">Face Match score</th>
+                                        <th class="sortable" onclick="sortTable(&#39;fac-live-roster-table&#39;, 5)">Sync Method</th>
+                                        <th>Override Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="fac-live-roster-table-body">
+                                    <!-- Dynamic rows from app.js Roster -->
+                                </tbody>
+                            </table>
+                        </div>
+                        
+                        <!-- Table Paginations -->
+                        <div class="table-pagination-panel">
+                            <span id="roster-page-info">Showing Page 1 of 2</span>
+                            <div style="display: flex; gap: 8px;">
+                                <button class="btn btn-secondary" style="padding: 4px 8px; font-size: 11px;" id="roster-prev-btn" onclick="paginateRoster(-1)">Previous</button>
+                                <button class="btn btn-secondary" style="padding: 4px 8px; font-size: 11px;" id="roster-next-btn" onclick="paginateRoster(1)">Next</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 7. SCREEN: FACULTY REPORTS AND AUDITS -->
+                <div class="screen" id="screen-faculty-reports">
+                    <div class="card">
+                        <div class="card-title">Class Attendance Report Ledger Exporter</div>
+                        
+                        <!-- Filters -->
+                        <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; margin-bottom: 24px;">
+                            <div class="form-group" style="margin-bottom: 0;">
+                                <label class="form-label" style="font-size: 10px;">Select Course Code</label>
+                                <select class="form-control" id="report-filter-subject" onchange="filterReportsTable()">
+                                    <option value="ALL">All Assigned Subjects</option>
+                                    <option value="CS-302">CS-302: Artificial Intelligence</option>
+                                    <option value="CS-304">CS-304: Software Engineering</option>
+                                    <option value="CS-308">CS-308: Computer Networks</option>
+                                </select>
+                            </div>
+                            <div class="form-group" style="margin-bottom: 0;">
+                                <label class="form-label" style="font-size: 10px;">Low Attendance Defaulters Check</label>
+                                <select class="form-control" id="report-filter-compliance" onchange="filterReportsTable()">
+                                    <option value="ALL">Show All Students</option>
+                                    <option value="DEFAULTERS">Only Defaulters (&lt; 75%)</option>
+                                    <option value="COMPLIANT">Only Compliant (&gt;= 75%)</option>
+                                </select>
+                            </div>
+                            <div class="form-group" style="margin-bottom: 0;">
+                                <label class="form-label" style="font-size: 10px;">Search Roster Field</label>
+                                <input type="text" class="form-control" id="report-filter-search" placeholder="Type student name..." onkeyup="filterReportsTable()">
+                            </div>
+                        </div>
+
+                        <div class="table-responsive" style="margin-bottom: 20px;">
+                            <table class="table" id="fac-reports-table">
+                                <thead>
+                                    <tr>
+                                        <th class="sortable" onclick="sortTable(&#39;fac-reports-table&#39;, 0)">Roll Number</th>
+                                        <th class="sortable" onclick="sortTable(&#39;fac-reports-table&#39;, 1)">Student Name</th>
+                                        <th class="sortable" onclick="sortTable(&#39;fac-reports-table&#39;, 2)">Subject Code</th>
+                                        <th class="sortable" onclick="sortTable(&#39;fac-reports-table&#39;, 3)">Attended</th>
+                                        <th class="sortable" onclick="sortTable(&#39;fac-reports-table&#39;, 4)">Compliance Rate</th>
+                                        <th>Administrative Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="fac-reports-table-body">
+                                    <!-- Populated dynamically -->
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+                            <button class="btn btn-primary" onclick="exportCSVReport()">
+                                <span>Export Ledger as CSV Sheet</span>
+                            </button>
+                            <button class="btn btn-secondary" onclick="window.print()">
+                                <span>Print Ledger Report (PDF)</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- EMBEDDED CONTROLLER DECK FOR PROTOTYPE INTERACTION -->
+            <footer class="embedded-controller">
+                <div class="controller-info">
+                    <span class="controller-label-badge" id="ctrl-sim-role-badge">STUDENT ERP</span>
+                    <span class="controller-desc" id="ctrl-sim-status-desc">Awaiting biometric authorization.</span>
+                </div>
+                
+                <div class="controller-btn-group">
+                    <button class="btn btn-success" id="btn-flow-bt" onclick="stepBluetoothEnable()">Bluetooth: ON</button>
+                    <button class="btn btn-success" id="btn-flow-scan" onclick="stepScanBeacon()">Beacon Detected</button>
+                    <button class="btn btn-success" id="btn-flow-verify" onclick="stepVerifyDevice()">Device Verified</button>
+                    <button class="btn btn-success" id="btn-flow-face" onclick="stepFaceVerification()">Face Verified</button>
+                    
+                    <button class="btn btn-danger" onclick="triggerProxyAnomalies(&#39;spoof&#39;)">Simulate Failed Face</button>
+                    <button class="btn btn-danger" onclick="triggerProxyAnomalies(&#39;unknown&#39;)">Simulate Unknown Device</button>
+                    <button class="btn btn-danger" onclick="triggerProxyAnomalies(&#39;range&#39;)">Simulate Out of Range</button>
+                    
+                    <button class="btn btn-success" id="btn-flow-auto" onclick="triggerFullAutoFlow()">Mark Attendance</button>
+                    <button class="btn btn-secondary" onclick="resetPrototype()">Reset System</button>
+                    <button class="btn btn-secondary" onclick="toggleRoleShortcut()">Swap Role</button>
+                </div>
+            </footer>
+
+        </main>
+
+    </div>
+
+    <!-- MAIN SYSTEM CONTROLLERS JavaScript -->
+    <script src="./Attendify - Enterprise Smart Attendance ERP_files/app.js"></script>
+
+
+</body></html>
